@@ -1,0 +1,88 @@
+<!--
+  meta.html - métadonnées <head> de la page « Révolution française » (OPEN MÉLUCHE).
+  Fragment à intégrer dans <head> : ni charset, ni viewport.
+  Chiffres vérifiés sur data/passages.json : 47 passages, 42 datés, 6 types
+  de source, période 2009-10-29 / 2026-12-05.
+
+  PLACEHOLDER À REMPLACER AVANT PUBLICATION
+  Base https://example.com/open-meluch/site/revolution-francaise/ (domaine
+  réservé example.com). La remplacer, partout, par l'URL publique de la page.
+  Le chemin img/illustration-1200.png (PNG 1200 x 1200) doit rester relatif
+  à cette base. Une seule base alimente canonical, og:url, og:image,
+  twitter:image et les @id/url du JSON-LD.
+
+  LICENCES : données sous CC BY 4.0 (déclarée dans le JSON-LD) ;
+  code du dépôt sous MIT (voir LICENSE).
+-->
+
+<title>Révolution française : 47 passages du corpus OPEN MÉLUCHE</title>
+<meta name="description" content="47 passages où Jean-Luc Mélenchon cite la Révolution française, de 2009 à 2026, chacun daté et relié à sa source. Un outil de lecture et de fact-checking.">
+<link rel="canonical" href="https://example.com/open-meluch/site/revolution-francaise/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OPEN MÉLUCHE">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Révolution française : 47 passages du corpus OPEN MÉLUCHE">
+<meta property="og:description" content="47 passages où Jean-Luc Mélenchon cite la Révolution française, de 2009 à 2026, chacun daté et relié à sa source. Un outil de lecture et de fact-checking.">
+<meta property="og:url" content="https://example.com/open-meluch/site/revolution-francaise/">
+<meta property="og:image" content="https://example.com/open-meluch/site/revolution-francaise/img/illustration-1200.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Illustration de la page Révolution française">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Révolution française : 47 passages du corpus OPEN MÉLUCHE">
+<meta name="twitter:description" content="47 passages où Jean-Luc Mélenchon cite la Révolution française, de 2009 à 2026, chacun daté et relié à sa source. Un outil de lecture et de fact-checking.">
+<meta name="twitter:image" content="https://example.com/open-meluch/site/revolution-francaise/img/illustration-1200.png">
+<meta name="twitter:image:alt" content="Illustration de la page Révolution française">
+
+<!-- Couleur de l'interface (fond encre chaude de la direction visuelle) -->
+<meta name="theme-color" content="#12100E">
+
+<!-- Données structurées : page de lecture et jeu de passages, chiffres vérifiés -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://example.com/open-meluch/site/revolution-francaise/#page",
+      "url": "https://example.com/open-meluch/site/revolution-francaise/",
+      "name": "Révolution française : 47 passages du corpus OPEN MÉLUCHE",
+      "description": "47 passages où Jean-Luc Mélenchon cite la Révolution française, de 2009 à 2026, chacun daté et relié à sa source. Un outil de lecture et de fact-checking.",
+      "inLanguage": "fr",
+      "image": "https://example.com/open-meluch/site/revolution-francaise/img/illustration-1200.png",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "OPEN MÉLUCHE",
+        "url": "https://example.com/open-meluch/"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "OPEN MÉLUCHE (non officiel)"
+      },
+      "mainEntity": {
+        "@id": "https://example.com/open-meluch/site/revolution-francaise/#dataset"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://example.com/open-meluch/site/revolution-francaise/#dataset",
+      "name": "Passages du corpus OPEN MÉLUCHE sur la Révolution française",
+      "description": "47 passages du corpus public OPEN MÉLUCHE où Jean-Luc Mélenchon cite explicitement la Révolution française, datés de 2009 à 2026 et reliés à leur source.",
+      "url": "https://example.com/open-meluch/site/revolution-francaise/data/passages.json",
+      "creator": {
+        "@type": "Organization",
+        "name": "OPEN MÉLUCHE (non officiel)"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "temporalCoverage": "2009-10-29/2026-12-05",
+      "inLanguage": "fr"
+    }
+  ]
+}
+</script>

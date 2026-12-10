@@ -1,0 +1,137 @@
+/* ==========================================================================
+   responsive.css - page « Révolution française » (OPEN MÉLUCHE)
+   Paliers d'adaptation seulement. Toute la base mobile-first (320 px et plus)
+   est dans page.css ; ce fichier ne contient que des media queries min-width.
+
+   Méthode : 480px, 768px, 1024px, 1440px. Aucun jeton nouveau : chaque
+   variable lit un jeton de tokens.css avec une valeur de secours.
+
+   Vérification mentale
+   - 320px  : 288px utiles (marges de 16px). Héros sur une colonne. Chiffres
+              clés sur 2 colonnes. Méta empilée. Image plein cadre.
+   - 480px  : image plafonnée à 26rem, méta en ligne, bouton à sa largeur.
+   - 768px  : héros sur 2 colonnes, chiffres clés sur 4 colonnes, pied de page
+              en ligne. Fil centré sur 68ch.
+   - 1024px : héros et chiffres plus aérés, fil toujours à 68ch.
+   - 1440px : héros et pied de page plafonnés à 78rem, centrés.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   480px - grand téléphone
+   L'image quitte le plein cadre pour un portrait centré ; la méta passe en
+   ligne ; le bouton cesse d'occuper toute la largeur.
+   -------------------------------------------------------------------------- */
+@media (min-width: 480px) {
+  .rev-hero img {
+    inline-size: min(100%, 26rem);
+    max-inline-size: 100%;
+    margin-inline: auto;
+    border-radius: var(--r-2, 0.5rem);
+  }
+
+  .rev-card__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1, 0.25rem) var(--s-3, 0.75rem);
+  }
+
+  #charger-plus {
+    inline-size: auto;
+    min-inline-size: 14rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   768px - tablette
+   Héros sur 2 colonnes, image cadrée dans sa colonne, chiffres clés sur
+   4 colonnes, pied de page en ligne.
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .rev-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .rev-hero img { inline-size: 100%; }
+
+  /* Chiffres clés placés dans le héros : toute la largeur sous les colonnes. */
+  .rev-hero > .rev-stats { grid-column: 1 / -1; }
+
+  .rev-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-4, 1rem) var(--s-5, 1.25rem);
+  }
+
+  .rev-card__meta {
+    font-size: var(--f-petit, 0.875rem);
+  }
+
+  .rev-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-3, 0.75rem) var(--s-5, 1.25rem);
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    text-align: left;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1024px - portable
+   On aère le héros et les chiffres clés. Le fil garde sa mesure de 68ch :
+   c'est la mesure de lecture, on ne l'élargit pas.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .rev-hero {
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .rev-stats {
+    gap: var(--s-5, 1.25rem) var(--s-6, 1.5rem);
+  }
+
+  .rev-feed {
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .rev-card__meta {
+    gap: var(--s-1, 0.25rem) var(--s-4, 1rem);
+  }
+
+  #charger-plus {
+    min-inline-size: 16rem;
+    min-block-size: 48px;
+  }
+
+  .rev-footer {
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1440px - grand écran
+   Le héros et le pied de page respirent jusqu'à 78rem ; les gouttières des
+   chiffres clés grandissent. Le fil reste à 68ch centré.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+  .rev-hero {
+    max-inline-size: 78rem;
+    gap: clamp(3rem, 5vw, 5rem);
+  }
+
+  .rev-stats {
+    gap: var(--s-6, 1.5rem) var(--s-8, 2.5rem);
+  }
+
+  .rev-footer {
+    max-inline-size: 78rem;
+  }
+}

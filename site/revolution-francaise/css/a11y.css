@@ -1,0 +1,122 @@
+/*
+  a11y.css - corrections d'accessibilité (page « Révolution française »)
+  Ce fichier ne contient que des correctifs. La base est dans page.css.
+  Chaque variable lit un jeton de tokens.css avec une valeur de secours.
+*/
+
+/* ------------------------------------------------------------------ */
+/* 1. Contenu réservé aux lecteurs d'écran                              */
+/* ------------------------------------------------------------------ */
+.rev-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Lien d'évitement : caché, puis visible au focus clavier           */
+/* ------------------------------------------------------------------ */
+.rev-skip {
+  position: fixed;
+  top: var(--s-2, 0.5rem);
+  left: var(--s-2, 0.5rem);
+  z-index: 100;
+  padding: var(--s-2, 0.5rem) var(--s-3, 0.75rem);
+  border-radius: var(--r-1, 0.25rem);
+  background: var(--c-texte, var(--c-texte));
+  color: var(--c-fond, var(--c-fond));
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+  transition: transform var(--d-2, 200ms) var(--e-1, cubic-bezier(0.2, 0, 0, 1));
+}
+.rev-skip:focus,
+.rev-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Focus visible renforcé                                            */
+/*    --c-focus (var(--c-focus)) donne 7,11:1 sur le fond et 6,62:1 sur la     */
+/*    surface : l'anneau reste visible partout.                         */
+/* ------------------------------------------------------------------ */
+
+/* Repli : les navigateurs sans :focus-visible gardent ce contour. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus,
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--c-focus, var(--c-focus));
+  outline-offset: 2px;
+}
+/* La souris ne montre pas le contour dans les navigateurs modernes. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Cibles tactiles : 24 px minimum (WCAG 2.5.8)                      */
+/*    #charger-plus reçoit 44 puis 48 px dans page.css et responsive.css. */
+/* ------------------------------------------------------------------ */
+.rev-chip {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+}
+.rev-sommaire a,
+.rev-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+}
+summary {
+  min-block-size: 24px;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Sommaire de page et blocs repliables                              */
+/*    En HTML, garder role="list" si les puces sont retirées            */
+/*    (Safari retire la sémantique de liste avec list-style: none).     */
+/* ------------------------------------------------------------------ */
+.rev-sommaire {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rev-sommaire li + li {
+  margin-top: var(--s-1, 0.25rem);
+}
+.rev-sommaire a {
+  color: var(--c-texte-2, var(--c-texte-2));
+  text-underline-offset: 0.18em;
+}
+.rev-sommaire a:hover,
+.rev-sommaire a[aria-current] {
+  color: var(--c-texte, var(--c-texte));
+}
+details > summary::marker {
+  color: var(--c-accent-texte, var(--c-accent-texte));
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Mouvement réduit : couper animations et défilement fluide         */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

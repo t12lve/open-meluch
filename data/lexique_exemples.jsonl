@@ -1,0 +1,40 @@
+{"id":"ex01","texte":"Nous proposons de repasser l'âge légal de départ à la retraite à 60 ans, avec une meilleure prise en compte des carrières longues.","theme_attendu":["retraites"],"fictif":true}
+{"id":"ex02","texte":"Le SMIC doit être augmenté et les 32 heures hebdomadaires expérimentées avant d'être généralisées.","theme_attendu":["travail"],"fictif":true}
+{"id":"ex03","texte":"Les superprofits des multinationales doivent être taxés.","theme_attendu":["economie-fiscalite"],"fictif":true}
+{"id":"ex04","texte":"La dette publique doit faire l'objet d'un audit citoyen avant toute négociation avec les créanciers.","theme_attendu":["finance-dette"],"fictif":true}
+{"id":"ex05","texte":"La SNCF et La Poste doivent rester des services publics, avec des guichets partout.","theme_attendu":["services-publics"],"fictif":true}
+{"id":"ex06","texte":"Les déserts médicaux s'aggravent : il faut ouvrir des lits à l'hôpital et former plus d'infirmiers.","theme_attendu":["sante"],"fictif":true}
+{"id":"ex07","texte":"Les classes de lycée sont surchargées ; il faut recruter des professeurs et supprimer Parcoursup.","theme_attendu":["education"],"fictif":true}
+{"id":"ex08","texte":"La planification écologique doit rénover les bâtiments et protéger les forêts et la biodiversité.","theme_attendu":["ecologie-planification"],"fictif":true}
+{"id":"ex09","texte":"Le mix électrique repose sur les centrales nucléaires et l'éolien ; il faut baisser la facture d'énergie.","theme_attendu":["energie-nucleaire"],"fictif":true}
+{"id":"ex10","texte":"Nous convoquerons une assemblée constituante pour passer à la Sixième République et supprimer le 49.3.","theme_attendu":["institutions-6e-republique"],"fictif":true}
+{"id":"ex11","texte":"Les règles budgétaires de l'Union européenne doivent être renégociées.","theme_attendu":["europe"],"fictif":true}
+{"id":"ex12","texte":"La diplomatie française doit se réengager à l'ONU et en Amérique latine.","theme_attendu":["international"],"fictif":true}
+{"id":"ex13","texte":"Le droit d'asile et les titres de séjour doivent être protégés ; l'OQTF ne doit pas devenir une machine à expulser.","theme_attendu":["immigration"],"fictif":true}
+{"id":"ex14","texte":"La laïcité, avec la loi de 1905, garantit la liberté de conscience.","theme_attendu":["laicite"],"fictif":true}
+{"id":"ex15","texte":"Les prisons sont surpeuplées ; il faut réformer la justice et la police.","theme_attendu":["securite-justice"],"fictif":true}
+{"id":"ex16","texte":"L'encadrement des loyers et la construction de HLM sont nécessaires face à la crise du logement.","theme_attendu":["logement"],"fictif":true}
+{"id":"ex17","texte":"Les paysans doivent vivre de leurs revenus ; la PAC doit soutenir l'agriculture bio et réduire les pesticides.","theme_attendu":["agriculture-alimentation"],"fictif":true}
+{"id":"ex18","texte":"Les algorithmes et l'intelligence artificielle doivent être encadrés face aux GAFA et au vol des données.","theme_attendu":["numerique-ia"],"fictif":true}
+{"id":"ex19","texte":"La concentration des médias entre les mains de Bolloré pose un problème pour l'indépendance de la presse.","theme_attendu":["median"],"fictif":true}
+{"id":"ex20","texte":"La chlordécone empoisonne encore les sols en Guadeloupe et en Martinique.","theme_attendu":["outre-mer"],"fictif":true}
+{"id":"ex21","texte":"Le budget de la culture et la création artistique doivent être sanctuarisés.","theme_attendu":["culture"],"fictif":true}
+{"id":"ex22","texte":"Le RSA et l'allocation aux personnes handicapées doivent être revalorisés pour sortir de la pauvreté.","theme_attendu":["social-solidarite"],"fictif":true}
+{"id":"ex23","texte":"L'abstention aux élections législatives montre qu'il faut reconnaître le vote blanc et instaurer le RIC.","theme_attendu":["democratie-electorale"],"fictif":true}
+{"id":"ex24","texte":"Le Conseil constitutionnel a censuré la loi ; l'état d'urgence menace les libertés publiques.","theme_attendu":["constitution"],"fictif":true}
+{"id":"ex25","texte":"Il faut un cessez-le-feu à Gaza et en Ukraine et refuser l'escalade militaire.","theme_attendu":["guerre-paix"],"fictif":true}
+{"id":"ex26","texte":"Les violences faites aux femmes et le racisme systémique exigent des politiques d'égalité.","theme_attendu":["egalite-discriminations"],"fictif":true}
+{"id":"ex27","texte":"La réindustrialisation du pays passe par la relocalisation des usines et la défense des ouvriers de la métallurgie.","theme_attendu":["industrie-production"],"fictif":true}
+{"id":"ex28","texte":"Il faut investir dans le train, les TER et les pistes cyclables plutôt que dans les autoroutes.","theme_attendu":["transports-mobilite"],"fictif":true}
+{"id":"ex29","texte":"Les villages et les communes rurales perdent leurs services ; les maires demandent plus de décentralisation.","theme_attendu":["ruralites-territoires"],"fictif":true}
+{"id":"ex30","texte":"La recherche publique, le CNRS et les laboratoires ont besoin de moyens durables.","theme_attendu":["recherche-science"],"fictif":true}
+{"id":"ex31","texte":"Les jeunes doivent disposer d'un revenu d'émancipation et le service national universel doit être supprimé.","theme_attendu":["jeunesse"],"fictif":true}
+{"id":"ex32","texte":"Merci de votre accueil, je suis heureux d'être ici parmi vous.","theme_attendu":["divers"],"fictif":true}
+{"id":"ex33","texte":"La réforme des retraites à 64 ans doit être abrogée ; la retraite par répartition est préférable à la capitalisation.","theme_attendu":["retraites"],"fictif":true}
+{"id":"ex34","texte":"La défense des libertés académiques est essentielle pour l'université.","theme_attendu":["education"],"fictif":true}
+{"id":"ex35","texte":"Les troupes ont battu en retraite devant l'offensive.","theme_attendu":["guerre-paix"],"fictif":true}
+{"id":"ex36","texte":"La dissuasion nucléaire et l'arme nucléaire doivent être discutées.","theme_attendu":["guerre-paix"],"fictif":true}
+{"id":"ex37","texte":"La centrale nucléaire produit de l'électricité pour le réseau.","theme_attendu":["energie-nucleaire"],"fictif":true}
+{"id":"ex38","texte":"La sécurité sociale doit rembourser les soins dentaires et les lunettes.","theme_attendu":["sante"],"fictif":true}
+{"id":"ex39","texte":"La flexibilité du marché du travail précarise les salariés.","theme_attendu":["travail"],"fictif":true}
+{"id":"ex40","texte":"Le climat politique se tend à l'approche du vote.","theme_attendu":["democratie-electorale"],"fictif":true}

@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   carte.css - carte de passage du fil « Révolution française ».
+   Compagnon de composants/carte.html : le JS clone le gabarit pour chaque
+   passage de data/passages.json.
+   Règles : seuls transform et opacity s'animent ; chaque var(…) a un secours.
+   ========================================================================== */
+
+/* --- Carte, état de repos ------------------------------------------------ */
+.rev-card {
+  position: relative;              /* ancre du filet d'accent ::before */
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3, 0.75rem);
+  padding: var(--s-4, 1.25rem);
+  overflow: clip;                  /* le filet suit les coins arrondis */
+  color: var(--c-texte, var(--c-texte));
+  background: var(--c-surface, var(--c-surface));
+  border: 1px solid var(--c-filet, var(--c-filet));
+  border-radius: var(--r-2, 0.5rem);
+  transition: transform var(--d-2, 220ms) var(--e-1, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Filet d'accent en haut de carte : seule son opacité change. */
+.rev-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--c-accent, var(--c-accent));
+  opacity: 0;
+  transition: opacity var(--d-1, 140ms) var(--e-1, ease-out);
+}
+
+/* --- Carte, états survol et focus --------------------------------------- */
+.rev-card:hover { transform: translateY(-2px); }
+.rev-card:hover::before { opacity: 1; }
+/* focus-within : la carte répond quand un élément interne a le focus clavier. */
+.rev-card:focus-within { transform: translateY(-2px); }
+.rev-card:focus-within::before { opacity: 1; }
+
+/* --- Texte du passage, verbatim et jamais tronqué ------------------------ */
+.rev-card__texte {
+  margin: 0;
+  font-family: var(--f-sans, "Segoe UI", system-ui, sans-serif);
+  font-size: var(--f-taille-texte, 0.95rem);
+  line-height: var(--f-interligne, 1.6);
+  overflow-wrap: anywhere;         /* une URL longue ne déborde pas */
+}
+
+/* --- Méta : source, date, type ------------------------------------------ */
+.rev-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1, 0.375rem) var(--s-3, 0.75rem);
+  margin: 0;
+  font-family: var(--f-sans, "Segoe UI", system-ui, sans-serif);
+  font-size: var(--f-taille-meta, 0.8rem);
+  color: var(--c-texte-2, var(--c-texte-2));
+}
+.rev-card__source { font-weight: 600; color: var(--c-texte, var(--c-texte)); }
+.rev-card__date { font-variant-numeric: tabular-nums; }
+/* Type de source : étiquette discrète, phrase case, jamais de capitales. */
+.rev-card__type {
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--c-filet, var(--c-filet));
+  border-radius: var(--r-1, 0.25rem);
+}
+
+/* --- Chips des marqueurs historiques ------------------------------------ */
+.rev-card__chips {
+  display: flex; flex-wrap: wrap; gap: var(--s-1, 0.375rem);
+  margin: 0; padding: 0; list-style: none;
+}
+.rev-chip {
+  padding: 0.1em 0.6em; line-height: 1.7;
+  font-family: var(--f-sans, "Segoe UI", system-ui, sans-serif);
+  font-size: var(--f-taille-chip, 0.72rem);
+  color: var(--c-texte-2, var(--c-texte-2));
+  border: 1px solid var(--c-filet, var(--c-filet));
+  border-radius: 999px;
+}
+/* Le premier marqueur porte l'accent : un seul accent par carte. */
+.rev-chip:first-child { color: var(--c-accent, var(--c-accent)); border-color: var(--c-accent, var(--c-accent)); }
+
+/* --- Lien externe ------------------------------------------------------- */
+.rev-card__lien {
+  align-self: flex-start; display: inline-flex; align-items: center;
+  gap: var(--s-1, 0.375rem);
+  font-family: var(--f-sans, "Segoe UI", system-ui, sans-serif);
+  font-size: var(--f-taille-meta, 0.8rem); font-weight: 500;
+  color: var(--c-texte-2, var(--c-texte-2));
+  text-decoration: underline;
+  text-decoration-color: var(--c-filet, var(--c-filet));
+  text-underline-offset: 0.3em;
+}
+/* :visited - seule la couleur est stylable par les navigateurs :
+   l'accent signale une source déjà consultée. */
+.rev-card__lien:visited { color: var(--c-accent, var(--c-accent)); }
+/* Survol : la couleur s'éclaircit (seuls transform et opacity s'animent). */
+.rev-card__lien:hover { color: var(--c-texte, var(--c-texte)); }
+/* Focus clavier toujours visible. */
+.rev-card__lien:focus-visible {
+  outline: 2px solid var(--c-accent, var(--c-accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* L'icône glisse vers l'extérieur au survol : transform seulement. */
+.rev-card__icone {
+  flex: none;
+  transition: transform var(--d-1, 140ms) var(--e-1, ease-out);
+}
+.rev-card__lien:hover .rev-card__icone,
+.rev-card__lien:focus-visible .rev-card__icone { transform: translate(1px, -1px); }
+
+/* --- Variantes courte et longue ----------------------------------------- */
+/* Courte : une phrase, on aère et on grossit un peu le texte. */
+.rev-card--courte { padding-block: var(--s-4, 1.25rem); }
+.rev-card--courte .rev-card__texte { font-size: var(--f-taille-courte, 1.05rem); line-height: 1.5; }
+/* Longue : un paragraphe entier, interligne plus confortable, mesure bornée. */
+.rev-card--longue .rev-card__texte { max-width: 68ch; line-height: var(--f-interligne-longue, 1.7); }
+
+/* --- Mouvement réduit --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .rev-card,
+  .rev-card::before,
+  .rev-card__icone { transition: none; }
+  .rev-card:hover,
+  .rev-card:focus-within { transform: none; }
+  .rev-card__lien:hover .rev-card__icone,
+  .rev-card__lien:focus-visible .rev-card__icone { transform: none; }
+}

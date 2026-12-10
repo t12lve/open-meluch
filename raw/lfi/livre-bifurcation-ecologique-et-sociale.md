@@ -1,0 +1,11 @@
+# Pour une bifurcation écologique et sociale - Mélenchon 2027 : Soutenez ma candidature à l’élection présidentielle
+
+- source_url: https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale
+- source_type: programme
+- date: null
+
+Retour Partager Partie 1 – Pour une bifurcation écologique et sociale
+
+La première tâche de la Nouvelle France est de se confronter à la plus grande crise existentielle à laquelle l’humanité ait jamais fait face : la catastrophe écologique, et avec elle son cortège de canicules, tempêtes, sécheresses, inondations et pollutions. Rien de tout cela ne tombe du ciel. Le capitalisme nous précipite droit dans le mur en détruisant les écosystèmes, en déréglant les cycles écologiques qui régissent les conditions nécessaires à la vie sur terre, en instaurant le règne du chacun pour soi et en organisant notre impréparation au changement climatique. Mais l’avenir peut aussi être autre chose qu’une suite de catastrophes angoissantes. L’horizon peut s’ouvrir sur une société d’harmonie entre les êtres humains et avec la nature, dans laquelle les cycles naturels et les cycles de la vie humaine seraient enfin en phase. À une condition : celle de rompre avec ce système en planifiant la bifurcation écologique et sociale.
+
+Partie suivante

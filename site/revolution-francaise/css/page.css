@@ -1,0 +1,509 @@
+/* ==========================================================================
+   page.css - page « Révolution française » (OPEN MÉLUCHE)
+   --------------------------------------------------------------------------
+   Base unique de la page : héros, chiffres clés, fil, cartes, chips, boutons,
+   statut, pied de page, sélection. Mobile-first : la mise en page de départ
+   est celle du téléphone, responsive.css ne contient que les paliers.
+   Chaque variable lit un jeton de tokens.css avec une valeur de secours.
+   Seuls transform et opacity s'animent.
+   ========================================================================== */
+
+/* --- 1. Base de page ------------------------------------------------------ */
+/* La bordure et le padding restent dans la largeur déclarée : aucune boîte ne
+   dépasse son conteneur, donc aucun débordement horizontal à 320 px. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip; /* pas hidden : aucun conteneur de défilement créé */
+  color-scheme: dark;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  min-block-size: 100svh;
+  /* Halo décoratif unique, posé en haut du fond : valeur locale, non un jeton. */
+  background:
+    radial-gradient(90rem 45rem at 50% -15%, var(--c-halo), transparent 65%),
+    var(--c-fond, var(--c-fond));
+  color: var(--c-texte, var(--c-texte));
+  font-family: var(--f-sans, "Segoe UI", system-ui, sans-serif);
+  font-size: var(--f-corps, 1.0625rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--c-accent-texte, var(--c-accent-texte));
+  text-underline-offset: 0.22em;
+}
+
+[hidden] { display: none !important; }
+
+/* --- 2. Héros ------------------------------------------------------------- */
+.rev-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* une colonne au téléphone */
+  align-items: center;
+  gap: var(--s-4, 1rem);
+  padding:
+    clamp(1.25rem, 5vw, 2rem)
+    clamp(1rem, 5vw, 1.5rem)
+    clamp(1.5rem, 6vw, 2.5rem);
+}
+
+/* Un enfant de grille ne doit jamais forcer la largeur de la page. */
+.rev-hero > * { min-width: 0; }
+
+.rev-hero__etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1, 0.25rem);
+  margin: 0 0 var(--s-3, 0.75rem);
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-petit, 0.875rem);
+}
+
+/* Filet rouge du héros : décor, jamais du texte. */
+.rev-hero__etiquette::before {
+  content: "";
+  inline-size: var(--s-4, 1rem);
+  block-size: 2px;
+  border-radius: 999px;
+  background: var(--c-accent, var(--c-accent));
+}
+
+.rev-hero :is(h1, .rev-hero__titre) {
+  margin: 0;
+  font-family: var(--f-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: var(--f-titre-1, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Ligne de contexte du héros (deux noms pour le même élément). */
+.rev-hero__sous-titre,
+.rev-hero__intro {
+  max-inline-size: 46ch; /* mesure de lecture, valeur locale */
+  margin: var(--s-4, 1rem) 0 0;
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-corps, 1.0625rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* Planche du héros : pleine largeur au téléphone, plafonnée dès 480 px. */
+.rev-hero img {
+  display: block;
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  block-size: auto;
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
+}
+
+/* --- 3. Chiffres clés ----------------------------------------------------- */
+.rev-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 colonnes au téléphone */
+  align-items: start;
+  gap: var(--s-3, 0.75rem) var(--s-4, 1rem);
+  inline-size: min(100% - 2 * 1.5rem, 72rem);
+  margin: 0 auto clamp(var(--s-6, 1.5rem), 6vw, var(--s-8, 2.5rem));
+  padding: 1px 0;
+  list-style: none;
+  background: var(--c-filet, var(--c-filet));
+  border-block: 1px solid var(--c-filet, var(--c-filet));
+}
+
+/* Les gouttières laissent voir le filet du fond : séparateurs fins. */
+.rev-stats > * { min-width: 0; }
+
+.rev-stat {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1, 0.25rem);
+  padding: clamp(var(--s-3, 0.75rem), 2.5vw, var(--s-5, 1.25rem));
+  background: var(--c-surface, var(--c-surface));
+}
+
+.rev-stat__valeur {
+  display: block;
+  color: var(--c-texte, var(--c-texte));
+  font-family: var(--f-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: var(--f-titre-3, 1.375rem);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.rev-stat__etiquette {
+  display: block;
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-mini, 0.75rem);
+}
+
+/* --- 4. Fil et cartes ----------------------------------------------------- */
+.rev-feed {
+  inline-size: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5vw, 2rem);
+  padding-block-end: clamp(var(--s-6, 1.5rem), 6vw, var(--s-8, 2.5rem));
+}
+
+.rev-feed :is(h2, .rev-feed__titre) {
+  margin: 0 0 var(--s-4, 1rem);
+  font-family: var(--f-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: var(--f-titre-2, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+#fil {
+  display: grid;
+  gap: clamp(var(--s-3, 0.75rem), 2vw, var(--s-4, 1rem));
+  inline-size: 100%;
+  max-inline-size: 68ch; /* mesure de lecture constante, valeur locale */
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.rev-card {
+  color: var(--c-texte);
+  position: relative;
+  padding: clamp(var(--s-4, 1rem), 1rem + 1.2vw, var(--s-5, 1.25rem));
+  background: var(--c-surface, var(--c-surface));
+  border: 1px solid var(--c-filet, var(--c-filet));
+  border-radius: var(--r-2, 0.5rem);
+  transition: transform var(--d-2, 200ms) var(--e-1, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Le survol ne déplace que la carte ; le filet change de couleur sans animation. */
+.rev-card:hover {
+  border-color: var(--c-accent, var(--c-accent));
+  transform: translateY(-2px);
+}
+
+.rev-card__texte {
+  margin: 0;
+  color: var(--c-texte, var(--c-texte));
+  font-size: var(--f-corps, 1.0625rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere; /* une URL longue ne déborde pas de la carte */
+  text-wrap: pretty;
+}
+
+/* Méta de carte : empilée au téléphone, en ligne dès 480 px. */
+.rev-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1, 0.25rem);
+  min-width: 0;
+  max-width: 100%;
+  margin-block: var(--s-4, 1rem) 0;
+  padding-block-start: var(--s-3, 0.75rem);
+  border-block-start: 1px solid var(--c-filet, var(--c-filet));
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-mini, 0.75rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rev-card__meta > * { margin: 0; }
+
+.rev-card__source {
+  color: var(--c-texte, var(--c-texte));
+  font-family: var(--f-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: var(--f-petit, 0.875rem);
+}
+
+.rev-card__marqueurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1, 0.25rem);
+  margin: var(--s-3, 0.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- 5. Chips (marqueurs et filtres) -------------------------------------- */
+.rev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1, 0.25rem);
+  max-inline-size: 100%;
+  padding: 0.125rem 0.5rem;
+  background: var(--c-surface-2, var(--c-surface-2));
+  border: 1px solid var(--c-filet, var(--c-filet));
+  border-radius: 999px;
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-mini, 0.75rem);
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+a.rev-chip,
+button.rev-chip {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.rev-chip[aria-pressed="true"] {
+  border-color: var(--c-accent, var(--c-accent));
+  color: var(--c-texte, var(--c-texte));
+}
+
+/* --- 6. Boutons et action « charger plus » -------------------------------- */
+.rev-btn,
+#charger-plus {
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1, 0.25rem);
+  min-block-size: 2.75rem; /* cible tactile confortable */
+  padding: var(--s-1, 0.25rem) var(--s-4, 1rem);
+  background: var(--c-accent, var(--c-accent));
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--c-texte, var(--c-texte));
+  font: inherit;
+  font-size: var(--f-petit, 0.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--d-2, 200ms) var(--e-1, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--d-2, 200ms) var(--e-1, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.rev-btn { display: inline-flex; }
+
+#charger-plus {
+  display: flex; /* bloc : la largeur mobile et la marge automatique s'appliquent */
+  inline-size: 100%;
+  margin: var(--s-5, 1.25rem) auto var(--s-2, 0.5rem);
+}
+
+.rev-btn:hover,
+#charger-plus:hover {
+  transform: translateY(-2px);
+}
+
+.rev-btn:active,
+#charger-plus:active {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.rev-btn:disabled,
+#charger-plus:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+/* --- 7. Statut (zone aria-live) et sentinelle ----------------------------- */
+#statut {
+  display: block;
+  min-block-size: 1.5em;
+  margin: var(--s-3, 0.75rem) auto;
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-petit, 0.875rem);
+  text-align: center;
+}
+
+#sentinel {
+  display: block;
+  min-block-size: var(--s-6, 1.5rem);
+}
+
+/* --- 8. Pied de page ------------------------------------------------------ */
+.rev-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2, 0.5rem);
+  margin-block-start: clamp(var(--s-6, 1.5rem), 8vw, var(--s-10, 4rem));
+  padding:
+    clamp(1.5rem, 5vw, 2rem)
+    clamp(1rem, 5vw, 2rem);
+  border-block-start: 1px solid var(--c-filet, var(--c-filet));
+  color: var(--c-texte-2, var(--c-texte-2));
+  font-size: var(--f-petit, 0.875rem);
+  text-align: center;
+}
+
+.rev-footer__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2, 0.5rem) var(--s-5, 1.25rem);
+  inline-size: min(100%, 72rem);
+  margin-inline: auto;
+}
+
+.rev-footer p { margin: 0; }
+
+/* --- 9. Sélection --------------------------------------------------------- */
+::selection {
+  background: var(--c-selection);
+  color: var(--c-texte, var(--c-texte));
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Compléments d'intégration (revue finale)                             */
+/* En-tête, pied de page, gabarit de carte. Append-only.                */
+/* ------------------------------------------------------------------ */
+
+.rev-page {
+  min-height: 100svh;
+}
+
+.rev-main {
+  display: block;
+}
+
+.rev-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) clamp(1.25rem, 5vw, 3rem);
+  border-block-end: 1px solid var(--c-filet);
+}
+
+.rev-marque {
+  font-family: var(--f-serif);
+  font-size: var(--f-titre-3);
+  color: var(--c-texte);
+  text-decoration: none;
+}
+
+.rev-marque:hover {
+  color: var(--c-accent-texte);
+}
+
+.rev-nav__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rev-nav__lien {
+  color: var(--c-texte-2);
+  font-size: var(--f-petit);
+  text-decoration: none;
+}
+
+.rev-nav__lien:hover {
+  color: var(--c-texte);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.rev-hero__texte {
+  max-width: 62ch;
+}
+
+.rev-hero__portrait {
+  margin: 0;
+  display: block;
+}
+
+.rev-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-3);
+}
+
+.rev-footer__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--s-6);
+}
+
+.rev-footer__titre {
+  margin: 0 0 var(--s-2);
+  font-family: var(--f-sans);
+  font-size: var(--f-mini);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-texte);
+}
+
+.rev-footer__bloc p {
+  color: var(--c-texte-2);
+  font-size: var(--f-petit);
+}
+
+.rev-footer__donnees {
+  margin-block-start: var(--s-6);
+  font-size: var(--f-petit);
+}
+
+.rev-footer__lien {
+  color: var(--c-texte-2);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.rev-footer__lien:hover {
+  color: var(--c-texte);
+}
+
+.rev-card__date,
+.rev-card__type {
+  color: var(--c-texte-2);
+  font-size: var(--f-mini);
+}
+
+.rev-card__lien {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  margin-block-start: var(--s-2);
+  color: var(--c-accent-texte);
+  font-size: var(--f-petit);
+  text-decoration: none;
+}
+
+.rev-card__lien:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.rev-card__icone {
+  flex: none;
+}
+
+/* .rev-fil, .rev-sentinel et .rev-statut sont déjà stylés par leurs ids
+   (#fil, #sentinel, #statut) dans cette feuille : pas de règle en double. */
+.rev-sentinel {
+  height: 1px;
+}
+
+.rev-statut {
+  color: var(--c-texte-2);
+  font-size: var(--f-petit);
+}
+
+.rev-noscript {
+  padding: var(--s-4);
+  border: 1px solid var(--c-filet);
+  border-radius: var(--r-2);
+}

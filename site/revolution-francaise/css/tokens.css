@@ -1,0 +1,153 @@
+/* Hallmark · v2.0.0 · theme: custom (OPEN MÉLUCHE) · critique: encre chaude, un signal rouge, aucune décoration */
+/* ==========================================================================
+   tokens.css - socle de design de la page « Révolution française »
+   Projet : OPEN MÉLUCHE - site/revolution-francaise
+   Rôle : source unique des variables CSS. Aucun composant, aucun style de
+          structure ici. Les autres feuilles consomment ces jetons et donnent
+          toujours une valeur de secours.
+
+   Convention de nommage (BRIEF) :
+     --c-*  couleurs          --f-*  familles et tailles
+     --s-*  espacements       --r-*  rayons
+     --d-*  durées            --e-*  courbes
+   Les ombres ne figurent pas dans la liste du BRIEF : elles sont nommées
+   --ombre-* pour éviter toute collision.
+
+   Règle d'or : seuls transform et opacity s'animent. La transition globale
+   (propriété all) est interdite.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark; /* widgets natifs (champs, barres) accordés au fond sombre */
+
+  /* ------------------------------------------------------------------------
+     1. Couleurs de base (valeurs imposées par le BRIEF)
+     ------------------------------------------------------------------------ */
+  --c-fond: #12100E;      /* fond encre chaude de la page */
+  --c-surface: #1B1815;    /* cartes, panneaux posés sur le fond */
+  --c-texte: #F1EBE7;      /* texte principal, ivoire chaud */
+  --c-texte-2: #B5A79B;    /* texte secondaire : dates, sources, légendes */
+  --c-accent: #B03A2E;     /* rouge unique : filets, aplats, grand texte seulement */
+  --c-filet: rgba(241, 235, 231, 0.14); /* séparateur décoratif discret */
+
+  /* ------------------------------------------------------------------------
+     2. Nuances
+     ------------------------------------------------------------------------ */
+  --c-surface-2: #241F1B;           /* surface surélevée : survol, bloc imbriqué */
+  --c-halo: rgba(176, 58, 46, .10);
+  --c-selection: rgba(176, 58, 46, .40);
+  --c-accent-texte: #E06A5A;        /* rouge accentué des liens et étiquettes :
+                                       lisible en petit texte (AA sur fond, surface
+                                       et surface-2). Ne jamais écrire #B03A2E
+                                       en texte fin. */
+  --c-accent-sombre: #8C2F25;       /* accent pressé : hover/active d'un bouton accent */
+  --c-focus: #D98A7A;               /* anneau focus-visible, rouge éclairci */
+  --c-filet-fort: rgba(241, 235, 231, 0.40); /* bordure de composant interactif */
+
+  /* ------------------------------------------------------------------------
+     3. Familles typographiques (aucune police téléchargée)
+     ------------------------------------------------------------------------ */
+  --f-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --f-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* ------------------------------------------------------------------------
+     4. Échelle typographique fluide
+     clamp(minimum, préféré, maximum) : le préféré mélange rem (accessibilité
+     au zoom texte) et vw (adaptation à la largeur). Bornes environ 320 px
+     à 1200 px de fenêtre.
+     ------------------------------------------------------------------------ */
+  --f-titre-1: clamp(2.5rem, 1.8rem + 3.5vw, 4.25rem);   /* 40 -> 68 px : titre de page */
+  --f-titre-2: clamp(1.75rem, 1.45rem + 1.5vw, 2.5rem);  /* 28 -> 40 px : section */
+  --f-titre-3: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);/* 22 -> 28 px : sous-section, chiffre */
+  --f-corps: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);     /* 16 -> 18 px : citation, paragraphe */
+  --f-petit: clamp(0.875rem, 0.86rem + 0.1vw, 0.9375rem);/* 14 -> 15 px : méta de carte */
+  --f-mini: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);  /* 12 -> 13 px : étiquette, compteur */
+
+  /* ------------------------------------------------------------------------
+     5. Espacements - base 4 px, tous en rem (1 rem = 16 px par défaut)
+     Pas de 4 px jusqu'à --s-6, puis paliers élargis pour les rythmes verticaux.
+     ------------------------------------------------------------------------ */
+  --s-1: 0.25rem;  /* 4 px  - écart minimal, bord interne d'étiquette */
+  --s-2: 0.5rem;   /* 8 px  - entre étiquettes, petit padding */
+  --s-3: 0.75rem;  /* 12 px - padding de puce, écart icône/texte */
+  --s-4: 1rem;     /* 16 px - padding de carte, écart de paragraphe */
+  --s-5: 1.25rem;  /* 20 px - respiration interne moyenne */
+  --s-6: 1.5rem;   /* 24 px - padding large de carte */
+  --s-7: 2rem;     /* 32 px - entre blocs d'une carte */
+  --s-8: 2.5rem;   /* 40 px - début de section */
+  --s-9: 3rem;     /* 48 px - intervalle de sections */
+  --s-10: 4rem;    /* 64 px - grande marge de section */
+  --s-11: 5rem;    /* 80 px - respiration de hero */
+  --s-12: 6rem;    /* 96 px - marge de page, très grands intervalles */
+
+  /* ------------------------------------------------------------------------
+     6. Rayons
+     ------------------------------------------------------------------------ */
+  --r-1: 0.25rem; /* 4 px  - étiquette, petit contrôle */
+  --r-2: 0.5rem;  /* 8 px  - carte, champ de formulaire */
+  --r-3: 1rem;    /* 16 px - panneau, grand bloc */
+
+  /* ------------------------------------------------------------------------
+     7. Durées - courtes, pour rester discret sur un fil de lecture
+     ------------------------------------------------------------------------ */
+  --d-1: 120ms; /* micro-état : focus, couleur, filet */
+  --d-2: 200ms; /* survol, ouverture légère */
+  --d-3: 320ms; /* apparition de carte, déplacement */
+
+  /* ------------------------------------------------------------------------
+     8. Courbes d'animation
+     ------------------------------------------------------------------------ */
+  --e-1: cubic-bezier(0.2, 0, 0, 1);   /* sortie franche : entrée de carte */
+  --e-2: cubic-bezier(0.4, 0, 0.2, 1); /* standard : changement d'état */
+
+  /* ------------------------------------------------------------------------
+     9. Ombres sobres - noires et diffuses, lisibles sur fond encre
+     ------------------------------------------------------------------------ */
+  --ombre-1: 0 1px 2px rgba(0, 0, 0, 0.35);   /* carte au repos */
+  --ombre-2: 0 4px 12px rgba(0, 0, 0, 0.35);  /* carte survolée, panneau */
+  --ombre-3: 0 12px 32px rgba(0, 0, 0, 0.45); /* flottant, menu */
+}
+
+/* --------------------------------------------------------------------------
+   CONTRASTE - ratios WCAG 2.x
+   Méthode : luminance relative sRGB, ratio = (L1 + 0.05) / (L2 + 0.05).
+   Seuils : AA texte normal 4.5:1 - AA grand texte et composants 3:1 - AAA 7:1.
+   Calculés pour les valeurs exactes de ce fichier.
+
+   texte / fond ............ 16.07:1   AAA  (texte courant : conforme AA et AAA)
+   secondaire / fond ....... 8.10:1    AAA  (méta, dates, sources)
+   accent / fond ........... 3.16:1    AA grand texte et composants seulement
+                                       (filet, marque, chiffre large, aplat ;
+                                       interdit pour du texte normal ou fin)
+   accent-texte / fond ..... 5.77:1    AA   (liens et étiquettes rouges en petit texte)
+   texte / surface ......... 14.96:1   AAA  (citation dans une carte)
+
+   Compléments :
+   secondaire / surface .... 7.55:1    AAA
+   texte / surface-2 ....... 13.81:1   AAA
+   secondaire / surface-2 .. 6.97:1    AA   (juste sous AAA)
+   accent / surface ........ 2.94:1    échec AA : décoratif uniquement
+   accent / surface-2 ...... 2.71:1    échec AA : décoratif uniquement
+   accent-texte / surface .. 5.37:1    AA   (lien rouge sur une carte)
+   accent-texte / surface-2 4.96:1     AA   (lien rouge sur une surface surélevée)
+   texte / accent .......... 5.09:1    AA   (texte clair posé sur l'aplat accent)
+   texte / accent-sombre ... 6.98:1    AA   (texte clair sur l'accent pressé)
+   focus / fond ............ 7.11:1    AAA  (anneau focus-visible)
+   focus / surface ......... 6.62:1    AA
+   filet / fond ............ 1.42:1    décoratif (séparateur, jamais bordure de composant)
+   filet-fort / fond ....... 3.43:1    AA composants (bordure de champ, contour)
+
+   Conséquence d'usage : --c-accent (#B03A2E) est réservé aux aplats, aux filets
+   et au grand texte. Tout texte rouge, lien ou étiquette, utilise
+   --c-accent-texte (#E06A5A). Le texte courant utilise --c-texte ou --c-texte-2.
+   -------------------------------------------------------------------------- */
+
+/* Réduction des durées si la personne demande moins de mouvement.
+   0.01ms plutôt que 0 : les transitions restent déclenchées (transitionend). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-1: 0.01ms;
+    --d-2: 0.01ms;
+    --d-3: 0.01ms;
+  }
+}

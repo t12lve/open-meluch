@@ -1,0 +1,65 @@
+{
+ "annees_historiques": [
+  {
+   "annee": "1789",
+   "passages": 17,
+   "ids": [
+    "0ad92a1c6fba49d1",
+    "2ca13b9e020e58a9",
+    "a27a22444b55174d",
+    "b6432115cb1dd998",
+    "bea29b6abbaf1c56",
+    "2420e53466de7e7d",
+    "6574d775c588bbfa",
+    "f185eee5f6d19ded",
+    "499de6dd377f3a0f",
+    "4770c1f4c71d1029",
+    "5172b57228d424d7",
+    "925fc477faeaaa7d",
+    "a61a34295948d6ab",
+    "3957d085d5743d0a",
+    "bf1b4c693502eb81",
+    "535684043f1ca7c1",
+    "5bd609a692908107"
+   ]
+  },
+  {
+   "annee": "1792",
+   "passages": 1,
+   "ids": [
+    "77ed450d0c1a4525"
+   ]
+  },
+  {
+   "annee": "1793",
+   "passages": 2,
+   "ids": [
+    "b1ca2c84babe6a35",
+    "0a35b7d7833a0263"
+   ]
+  },
+  {
+   "annee": "1794",
+   "passages": 2,
+   "ids": [
+    "f185eee5f6d19ded",
+    "d371ed3c0a091989"
+   ]
+  }
+ ],
+ "publication": {
+  "min": "2009-10-29",
+  "max": "2026-12-05",
+  "dates": 42,
+  "sans_date": 5,
+  "per_annee": {
+   "2009": 1,
+   "2017": 1,
+   "2020": 7,
+   "2022": 6,
+   "2023": 3,
+   "2026": 24
+  }
+ },
+ "methode": "Calculé depuis data/passages.json (47 passages), sans aucune donnée externe. Une année historique n'apparaît que si elle est citée comme marqueur exact dans le champ marqueurs d'au moins un passage : 1789, 1792, 1793, 1794 (1791 n'est jamais citée). Les ids d'une année sont triés par date de publication croissante, puis par id à date égale ; les passages sans date viennent en dernier, triés par id. Publication : min et max des dates AAAA-MM-JJ, dates = passages datés, sans_date = passages sans date, per_annee = nombre de passages datés par année de publication."
+}

@@ -1,0 +1,52 @@
+<!--
+  carte.html - gabarit d'une carte de passage du fil « Révolution française ».
+  Fragment HTML : aucune carte n'est affichée tant que le rendu ne l'utilise pas.
+  Classes du contrat : rev-card, rev-card__texte, rev-card__meta,
+  rev-card__source, rev-card__type, rev-card__date, rev-card__marqueurs,
+  rev-chip, rev-card__lien. Styles : composants/carte.css.
+  Champs de data/passages.json : id, claim (sinon quote), source_title,
+  source_type, date, marqueurs, source_url.
+-->
+<template id="gabarit-carte">
+  <article class="rev-card" data-id="">
+    <!-- Texte verbatim du passage : claim, ou quote quand elle existe -->
+    <p class="rev-card__texte"></p>
+
+    <!-- Source, type de source, puis date lisible ; datetime reçoit la date ISO -->
+    <div class="rev-card__meta">
+      <span class="rev-card__source"></span>
+      <span class="rev-card__type"></span>
+      <time class="rev-card__date" datetime=""></time>
+    </div>
+
+    <!-- Un li.rev-chip par marqueur historique -->
+    <ul class="rev-card__marqueurs" aria-label="Marqueurs historiques">
+      <li class="rev-chip"></li>
+    </ul>
+
+    <!-- Lien externe : flèche SVG décorative, jamais d'emoji -->
+    <a class="rev-card__lien" href="" target="_blank" rel="noopener noreferrer">
+      Voir la source
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+        <path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </article>
+</template>
+
+<!--
+  Exemple de rendu d'une carte remplie (commentaire seul, jamais rendu) :
+  <article class="rev-card" data-id="b1ca2c84babe6a35">
+    <p class="rev-card__texte">…texte verbatim de data/passages.json…</p>
+    <div class="rev-card__meta">
+      <span class="rev-card__source">Meeting de Jean-Luc Mélenchon au Havre - Vélotypie et LSF</span>
+      <span class="rev-card__type">YouTube</span>
+      <time class="rev-card__date" datetime="2026-12-05">5 décembre 2026</time>
+    </div>
+    <ul class="rev-card__marqueurs" aria-label="Marqueurs historiques">
+      <li class="rev-chip">1793</li>
+    </ul>
+    <a class="rev-card__lien" href="https://youtu.be/vwgMDAt4gzU?t=7630">Voir la source</a>
+  </article>
+-->

@@ -1,0 +1,201 @@
+{
+  "date_calcul": "2026-12-10",
+  "methode": "Texte compté : quote si présent, sinon claim. Un mot = suite de caractères non blancs contenant au moins une lettre ou un chiffre. moyenne arrondie à une décimale. Les passages sont regroupés par valeur exacte du champ ; un passage peut porter plusieurs marqueurs, donc la somme de par_marqueur dépasse 47. date_precision absente regroupée sous « inconnue », année absente sous « sans date ». Domaine = hostname de source_url.",
+  "passages": 47,
+  "mots": {
+    "total": 11543,
+    "moyenne": 245.6,
+    "min": {
+      "mots": 66,
+      "id": "d371ed3c0a091989"
+    },
+    "max": {
+      "mots": 391,
+      "id": "2eb00fd04ab62c00"
+    }
+  },
+  "dates": {
+    "avec_date": 42,
+    "sans_date": 5
+  },
+  "par_source_type": [
+    {
+      "cle": "YouTube",
+      "passages": 30,
+      "mots": 6767
+    },
+    {
+      "cle": "interview",
+      "passages": 5,
+      "mots": 1538
+    },
+    {
+      "cle": "programme",
+      "passages": 5,
+      "mots": 1331
+    },
+    {
+      "cle": "site",
+      "passages": 4,
+      "mots": 1283
+    },
+    {
+      "cle": "tribune",
+      "passages": 2,
+      "mots": 558
+    },
+    {
+      "cle": "X",
+      "passages": 1,
+      "mots": 66
+    }
+  ],
+  "par_marqueur": [
+    {
+      "marqueur": "1789",
+      "passages": 17,
+      "mots": 3942
+    },
+    {
+      "marqueur": "Ancien Régime",
+      "passages": 12,
+      "mots": 3262
+    },
+    {
+      "marqueur": "Robespierre",
+      "passages": 8,
+      "mots": 1841
+    },
+    {
+      "marqueur": "Révolution française",
+      "passages": 7,
+      "mots": 1819
+    },
+    {
+      "marqueur": "jacobins",
+      "passages": 5,
+      "mots": 1491
+    },
+    {
+      "marqueur": "1793",
+      "passages": 2,
+      "mots": 525
+    },
+    {
+      "marqueur": "Danton",
+      "passages": 2,
+      "mots": 507
+    },
+    {
+      "marqueur": "1794",
+      "passages": 2,
+      "mots": 402
+    },
+    {
+      "marqueur": "montagnards",
+      "passages": 1,
+      "mots": 350
+    },
+    {
+      "marqueur": "sans-culottes",
+      "passages": 1,
+      "mots": 331
+    },
+    {
+      "marqueur": "14 juillet",
+      "passages": 1,
+      "mots": 253
+    },
+    {
+      "marqueur": "Bastille",
+      "passages": 1,
+      "mots": 215
+    },
+    {
+      "marqueur": "1792",
+      "passages": 1,
+      "mots": 203
+    }
+  ],
+  "par_date_precision": [
+    {
+      "cle": "day",
+      "passages": 42,
+      "mots": 10212
+    },
+    {
+      "cle": "inconnue",
+      "passages": 5,
+      "mots": 1331
+    }
+  ],
+  "par_annee": [
+    {
+      "cle": "2009",
+      "passages": 1,
+      "mots": 388
+    },
+    {
+      "cle": "2017",
+      "passages": 1,
+      "mots": 329
+    },
+    {
+      "cle": "2020",
+      "passages": 7,
+      "mots": 1767
+    },
+    {
+      "cle": "2022",
+      "passages": 6,
+      "mots": 1890
+    },
+    {
+      "cle": "2023",
+      "passages": 3,
+      "mots": 1061
+    },
+    {
+      "cle": "2026",
+      "passages": 24,
+      "mots": 4777
+    },
+    {
+      "cle": "sans date",
+      "passages": 5,
+      "mots": 1331
+    }
+  ],
+  "par_domaine": [
+    {
+      "cle": "youtu.be",
+      "passages": 30,
+      "mots": 6767
+    },
+    {
+      "cle": "melenchon.fr",
+      "passages": 11,
+      "mots": 3379
+    },
+    {
+      "cle": "melenchon2027.fr",
+      "passages": 3,
+      "mots": 812
+    },
+    {
+      "cle": "laec.fr",
+      "passages": 1,
+      "mots": 203
+    },
+    {
+      "cle": "lafranceinsoumise.fr",
+      "passages": 1,
+      "mots": 316
+    },
+    {
+      "cle": "x.com",
+      "passages": 1,
+      "mots": 66
+    }
+  ]
+}
