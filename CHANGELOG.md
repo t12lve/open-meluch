@@ -68,10 +68,9 @@ Première version publique du corpus et de la page « Révolution française ».
 - 389 passages sont sans date.
 - Le classement par thème est lexical. Le thème `transports-mobilite`
   (224 passages) agrège des textes hors sujet.
-- `LICENSE-DATA` porte encore une attribution héritée du dépôt d'origine
-  (David Lisnard, github.com/Maximerg). Elle doit être corrigée.
+- `LICENSE-DATA` : attribution corrigée vers OPEN MÉLUCHE / Jean-Luc Mélenchon.
 - Les tests Playwright de la page (`site/revolution-francaise/tests/page.spec.mjs`)
-  n'ont pas été exécutés : Playwright n'est pas installé.
+  passent en local (Chromium, 11 vérifications).
 
 ### Notes
 

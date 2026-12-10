@@ -197,10 +197,9 @@ par `--vers`. `assembler.py` refuse d'écraser `data/` sans `--force`.
 - Les textes cités restent la propriété de leurs auteurs. La source d'origine
   est indiquée pour chaque entrée.
 
-Le fichier `LICENSE-DATA` porte encore une attribution héritée du dépôt
-d'origine (« Base de connaissances David Lisnard (non officielle),
-github.com/Maximerg »). Elle ne correspond pas à ce corpus et doit être
-corrigée.
+Le fichier `LICENSE-DATA` attribue le corpus à « OPEN MÉLUCHE - Base de
+connaissances Jean-Luc Mélenchon (non officielle) ». Le fichier `LICENSE`
+(MIT) conserve le copyright d'origine du code, comme l'exige la licence.
 
 ## Non-officialité et retrait
 

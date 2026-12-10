@@ -31,13 +31,13 @@ n'écrit QUE ceux-là. Interdiction de modifier les fichiers d'un autre agent.
 - Noms de jetons CSS divergents entre tokens.css et les autres feuilles (celles-ci
   utilisent des noms supposés, avec secours).
 - Contraste insuffisant du rouge accent en petit texte.
-- `README.md` et `CHANGELOG.md` à la racine du projet sont vides (0 octet).
+- `README.md` et `CHANGELOG.md` racine : reconstruits.
 - `LICENSE-DATA` : attribution corrigée vers OPEN MÉLUCHE / Jean-Luc Mélenchon.
-- `LICENSE` (MIT) contient « Copyright (c) 2026 Maximerg » : NE PAS LE MODIFIER,
+- `LICENSE` (MIT) contient un copyright d'origine : NE PAS LE MODIFIER,
   c'est une obligation légale de la licence MIT.
-- Les passages du corpus qui PARLENT de David Lisnard (parole de Mélenchon citée
-  verbatim) ne doivent JAMAIS être réécrits : c'est une donnée factuelle.
-- Playwright n'est pas installé.
+- Les passages du corpus qui citent un autre responsable politique (parole de
+  Mélenchon citée verbatim) ne doivent JAMAIS être réécrits : c'est une donnée factuelle.
+- Playwright est installé dans `site/revolution-francaise` (node_modules non versionné).
 
 ## Règles
 
