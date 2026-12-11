@@ -35,6 +35,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Filet tricolore de tête : bleu, blanc, rouge, trois bandes franches. */
+.rev-page::before {
+  content: "";
+  display: block;
+  block-size: 3px;
+  background: linear-gradient(90deg,
+    var(--c-bleu) 0 33.33%,
+    var(--c-texte) 33.33% 66.66%,
+    var(--c-accent) 66.66% 100%);
+}
+
 a {
   color: inherit;
   text-decoration-color: var(--c-accent-texte, var(--c-accent-texte));
@@ -63,7 +74,7 @@ a {
   align-items: center;
   gap: var(--s-1, 0.25rem);
   margin: 0 0 var(--s-3, 0.75rem);
-  color: var(--c-texte-2, var(--c-texte-2));
+  color: var(--c-or-texte, var(--c-or-texte));
   font-size: var(--f-petit, 0.875rem);
 }
 
@@ -257,7 +268,7 @@ button.rev-chip {
 }
 
 button.rev-chip[aria-pressed="true"] {
-  border-color: var(--c-accent, var(--c-accent));
+  border-color: var(--c-bleu-texte, var(--c-bleu-texte));
   color: var(--c-texte, var(--c-texte));
 }
 

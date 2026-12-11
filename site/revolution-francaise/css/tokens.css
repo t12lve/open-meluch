@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: custom (OPEN MÉLUCHE) · critique: encre chaude, un signal rouge, aucune décoration */
+/* Hallmark · v2.0.0 · theme: custom (OPEN MÉLUCHE) · critique: tricolore sur noir, un filet de drapeau, aucune décoration */
 /* ==========================================================================
    tokens.css - socle de design de la page « Révolution française »
    Projet : OPEN MÉLUCHE - site/revolution-francaise
@@ -21,28 +21,32 @@
   color-scheme: dark; /* widgets natifs (champs, barres) accordés au fond sombre */
 
   /* ------------------------------------------------------------------------
-     1. Couleurs de base (valeurs imposées par le BRIEF)
+     1. Couleurs de base (thème révolution : bleu, blanc, rouge sur noir)
      ------------------------------------------------------------------------ */
-  --c-fond: #12100E;      /* fond encre chaude de la page */
-  --c-surface: #1B1815;    /* cartes, panneaux posés sur le fond */
-  --c-texte: #F1EBE7;      /* texte principal, ivoire chaud */
-  --c-texte-2: #B5A79B;    /* texte secondaire : dates, sources, légendes */
-  --c-accent: #B03A2E;     /* rouge unique : filets, aplats, grand texte seulement */
-  --c-filet: rgba(241, 235, 231, 0.14); /* séparateur décoratif discret */
+  --c-fond: #000000;      /* fond noir de la page */
+  --c-surface: #111318;    /* cartes, panneaux posés sur le fond */
+  --c-texte: #F5F6F8;      /* texte principal, blanc froid */
+  --c-texte-2: #A9B1BF;    /* texte secondaire : dates, sources, légendes */
+  --c-accent: #C8102E;     /* rouge drapeau : filets, aplats, grand texte seulement */
+  --c-filet: rgba(245, 246, 248, 0.16); /* séparateur décoratif discret */
 
   /* ------------------------------------------------------------------------
-     2. Nuances
+     2. Nuances et teintes de drapeau
      ------------------------------------------------------------------------ */
-  --c-surface-2: #241F1B;           /* surface surélevée : survol, bloc imbriqué */
-  --c-halo: rgba(176, 58, 46, .10);
-  --c-selection: rgba(176, 58, 46, .40);
-  --c-accent-texte: #E06A5A;        /* rouge accentué des liens et étiquettes :
+  --c-surface-2: #191C22;           /* surface surélevée : survol, bloc imbriqué */
+  --c-halo: rgba(200, 16, 46, .14);
+  --c-selection: rgba(200, 16, 46, .45);
+  --c-accent-texte: #FF8A93;        /* rouge accentué des liens et étiquettes :
                                        lisible en petit texte (AA sur fond, surface
-                                       et surface-2). Ne jamais écrire #B03A2E
+                                       et surface-2). Ne jamais écrire #C8102E
                                        en texte fin. */
-  --c-accent-sombre: #8C2F25;       /* accent pressé : hover/active d'un bouton accent */
-  --c-focus: #D98A7A;               /* anneau focus-visible, rouge éclairci */
-  --c-filet-fort: rgba(241, 235, 231, 0.40); /* bordure de composant interactif */
+  --c-accent-sombre: #7C0A1B;       /* accent pressé : hover/active d'un bouton accent */
+  --c-focus: #9CC3FF;               /* anneau focus-visible, bleu éclairci */
+  --c-filet-fort: rgba(245, 246, 248, 0.45); /* bordure de composant interactif */
+  --c-bleu: #2454A6;                /* bleu drapeau : aplats et filets */
+  --c-bleu-texte: #8FBAFF;          /* bleu éclairci, lisible en petit texte */
+  --c-or: #D9A441;                 /* or révolutionnaire : 4e teinte, décor */
+  --c-or-texte: #E9C67C;            /* or lisible en petit texte */
 
   /* ------------------------------------------------------------------------
      3. Familles typographiques (aucune police téléchargée)
@@ -112,34 +116,38 @@
    CONTRASTE - ratios WCAG 2.x
    Méthode : luminance relative sRGB, ratio = (L1 + 0.05) / (L2 + 0.05).
    Seuils : AA texte normal 4.5:1 - AA grand texte et composants 3:1 - AAA 7:1.
-   Calculés pour les valeurs exactes de ce fichier.
+   Calculés pour les valeurs exactes de ce fichier (fond noir).
 
-   texte / fond ............ 16.07:1   AAA  (texte courant : conforme AA et AAA)
-   secondaire / fond ....... 8.10:1    AAA  (méta, dates, sources)
-   accent / fond ........... 3.16:1    AA grand texte et composants seulement
+texte / fond................ 19,42:1   AAA  (texte courant : conforme AA et AAA)
+secondaire / fond........... 9,73:1    AAA  (méta, dates, sources)
+accent / fond............... 3,57:1    AA grand texte et composants seulement
                                        (filet, marque, chiffre large, aplat ;
                                        interdit pour du texte normal ou fin)
-   accent-texte / fond ..... 5.77:1    AA   (liens et étiquettes rouges en petit texte)
-   texte / surface ......... 14.96:1   AAA  (citation dans une carte)
+accent-texte / fond......... 9,31:1    AAA  (liens et étiquettes rouges en petit texte)
+bleu-texte / fond........... 10,64:1   AAA  (bleu de drapeau en petit texte)
+or-texte / fond............. 12,83:1   AAA  (étiquette du héros, or en petit texte)
+focus / fond................ 11,66:1   AAA  (anneau focus-visible)
+texte / surface............. 17,18:1   AAA  (citation dans une carte)
 
    Compléments :
-   secondaire / surface .... 7.55:1    AAA
-   texte / surface-2 ....... 13.81:1   AAA
-   secondaire / surface-2 .. 6.97:1    AA   (juste sous AAA)
-   accent / surface ........ 2.94:1    échec AA : décoratif uniquement
-   accent / surface-2 ...... 2.71:1    échec AA : décoratif uniquement
-   accent-texte / surface .. 5.37:1    AA   (lien rouge sur une carte)
-   accent-texte / surface-2 4.96:1     AA   (lien rouge sur une surface surélevée)
-   texte / accent .......... 5.09:1    AA   (texte clair posé sur l'aplat accent)
-   texte / accent-sombre ... 6.98:1    AA   (texte clair sur l'accent pressé)
-   focus / fond ............ 7.11:1    AAA  (anneau focus-visible)
-   focus / surface ......... 6.62:1    AA
-   filet / fond ............ 1.42:1    décoratif (séparateur, jamais bordure de composant)
-   filet-fort / fond ....... 3.43:1    AA composants (bordure de champ, contour)
+secondaire / surface........ 8,61:1    AAA
+accent / surface............ 3,16:1    échec AA : décoratif uniquement
+accent-texte / surface...... 8,24:1    AA   (lien rouge sur une carte)
+texte / surface-2........... 15,78:1   AAA
+secondaire / surface-2...... 7,91:1    AA
+accent / surface-2.......... 2,90:1    échec AA : décoratif uniquement
+accent-texte / surface-2.... 7,56:1    AA
+texte / accent.............. 5,44:1    AA   (texte clair posé sur l'aplat accent)
+texte / accent-sombre....... 10,13:1   AA   (texte clair sur l'accent pressé)
+bleu / fond................. 2,89:1    composants et grand texte seulement
+or / fond................... 9,34:1    AA grand texte
+focus / surface............. 10,32:1   AA
+filet / fond................ 1,41:1    décoratif (séparateur, jamais bordure de composant)
+filet-fort / fond........... 4,17:1    AA composants (bordure de champ, contour)
 
-   Conséquence d'usage : --c-accent (#B03A2E) est réservé aux aplats, aux filets
+   Conséquence d'usage : --c-accent (#C8102E) est réservé aux aplats, aux filets
    et au grand texte. Tout texte rouge, lien ou étiquette, utilise
-   --c-accent-texte (#E06A5A). Le texte courant utilise --c-texte ou --c-texte-2.
+   --c-accent-texte (#FF8A93). Le texte courant utilise --c-texte ou --c-texte-2.
    -------------------------------------------------------------------------- */
 
 /* Réduction des durées si la personne demande moins de mouvement.
