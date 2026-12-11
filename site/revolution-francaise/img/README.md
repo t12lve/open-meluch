@@ -9,31 +9,33 @@ redimensionnées en LANCZOS depuis l'original, puis enregistrées avec
 
 | Fichier | Dimensions | Poids | Rôle |
 |---|---|---|---|
-| `illustration-1500.png` | 1500x1500 | 2311,1 Ko | Écrans haute densité (2x à partir de 750 px affichés, 3x à partir de 500 px). À charger en dernier. |
-| `illustration-1200.png` | 1200x1200 | 1293,3 Ko | Héros de bureau (`sizes` 520 px, jusqu'à 2x), et image de partage. |
-| `illustration-800.png` | 800x800 | 551,9 Ko | Variante par défaut. Mobile, tablettes, balise `<img>` de secours. |
-| `favicon-32.png` | 32x32 | 2,8 Ko | Icône d'onglet et de favori. Inchangée. |
+| `illustration-1500.png` | 1500x1500 | 2290,4 Ko | Écrans haute densité (2x à partir de 750 px affichés, 3x à partir de 500 px). À charger en dernier. |
+| `illustration-1200.png` | 1200x1200 | 1287,7 Ko | Héros de bureau (`sizes` 520 px, jusqu'à 2x), et image de partage. |
+| `illustration-800.png` | 800x800 | 547,6 Ko | Variante par défaut. Mobile, tablettes, balise `<img>` de secours. |
+| `favicon-32.png` | 32x32 | 2,7 Ko | Icône d'onglet et de favori. |
 
 ## Avant / après
 
-Les variantes précédentes étaient déjà des ré-encodages sans perte optimaux :
+Mesures refaites sur l'illustration mise à jour du 11/12/2026.
+
+Les variantes étaient déjà des ré-encodages sans perte optimaux :
 les regénérer à l'identique (`optimize=True, compress_level=9`) produit
 exactement les mêmes octets, gain nul. Le gain ci-dessous vient donc d'une
 réduction de précision assumée : canaux RVB quantifiés sur **32 niveaux** (5 bits),
 canal alpha laissé intact sur 8 bits.
 
-| Fichier | Dimensions | Avant | Après | Gain |
+| Fichier | Dimensions | Sans perte | Quantifié | Gain |
 |---|---|---|---|---|
-| `illustration-1500.png` | 1500x1500 | 2797,2 Ko | 2311,1 Ko | 486,1 Ko (-17,4 %) |
-| `illustration-1200.png` | 1200x1200 | 1682,4 Ko | 1293,3 Ko | 389,0 Ko (-23,1 %) |
-| `illustration-800.png` | 800x800 | 787,1 Ko | 551,9 Ko | 235,1 Ko (-29,9 %) |
-| **Total des trois variantes** | | **5266,7 Ko** | **4156,4 Ko** | **1110,3 Ko (-21,1 %)** |
+| `illustration-1500.png` | 1500x1500 | 2778,6 Ko | 2290,4 Ko | 488,2 Ko (-17,6 %) |
+| `illustration-1200.png` | 1200x1200 | 1672,8 Ko | 1287,7 Ko | 385,1 Ko (-23,0 %) |
+| `illustration-800.png` | 800x800 | 782,6 Ko | 547,6 Ko | 235,0 Ko (-30,0 %) |
+| **Total des trois variantes** | | **5234,0 Ko** | **4125,7 Ko** | **1108,3 Ko (-21,2 %)** |
 
 Écart mesuré avec l'original redimensionné, canal par canal (0-255) :
 
 | Variante | MAE | Erreur max | PSNR |
 |---|---|---|---|
-| 1500 | 1,45 | 4 niveaux | 41,9 dB |
+| 1500 | 1,44 | 4 niveaux | 42,0 dB |
 | 1200 | 1,24 | 4 niveaux | 42,6 dB |
 | 800 | 1,24 | 4 niveaux | 42,6 dB |
 
@@ -119,14 +121,14 @@ n'existe pas : ne pas la citer dans `srcset`.
   un niveau de moins fait apparaître des contours. Il ne reste donc pas de marge
   en PNG sans dégrader visiblement.
 - **Un format moderne diviserait le poids par 10.** Mesuré sur cette machine, à
-  partir de la variante 1200 px : WebP qualité 82 = 129 Ko, AVIF qualité 60 =
-  100 Ko, contre 1293 Ko en PNG. Ce dossier reste en PNG pour rester lisible
+  partir de la variante 1200 px : WebP qualité 82 = 128 Ko, AVIF qualité 60 =
+  92 Ko, contre 1288 Ko en PNG. Ce dossier reste en PNG pour rester lisible
   partout, sans dépendance ; si le projet accepte un second format, c'est là que
   se trouve le vrai gain.
 - **La transparence coûte cher.** 22 % de l'image est transparente (bande droite)
   et 1,1 % est en dégradé alpha. Recadrer sur le contenu opaque (1370x1500)
   supprimerait 8,7 % des pixels, mais casserait le carré 1:1 attendu par la page.
-- **Le poids de la 1500 reste élevé** (2,3 Mo). Elle ne doit être servie qu'aux
+- **Le poids de la 1500 reste élevé** (2,29 Mo). Elle ne doit être servie qu'aux
   écrans qui en ont besoin ; c'est le rôle de `sizes` et de `srcset`.
 
 ## Reproduction
